@@ -1,14 +1,14 @@
-# BeautyLens
+# Luméra
 
-**AI-powered skincare discovery and review intelligence for India.**
+**A skincare discovery prototype for India.**
 
-> Beyond the hype. Find your match. (Proposed tagline)
+> Clarity for your skincare choices.
 
-BeautyLens helps people explore skincare products, discover matches for their preferences, understand independent user experiences and compare alternatives without spending hours across review platforms.
+Luméra aims to help people compare skincare products using independent experiences and personal preferences. The current prototype demonstrates the interface with illustrative content.
 
-## Status — Phase 0, 28 December 2026
+## Status — Phase 1.4 homepage awaiting final visual approval
 
-The developer reported that the repository at `D:\BeautyLens` has been scaffolded, with empty development directories and documentation templates. This package supplies the consolidated planning baseline (v2.0). No React or FastAPI application, database, dataset, ML model, agent, live deployment or working feature has been implemented or verified by this package. The developer should review the documentation, check Git status and commit the foundation before Phase 1.
+The React homepage ends with the photographic category carousel and footer. Find My Match (`/find-my-match`), Community (`/community`) and review submission (`/review/new`) have dedicated placeholder routes. The homepage links to these journeys without adding promotional sections. The backend, database, review analysis and AI matching remain planned.
 
 ## Planned highlights
 
@@ -33,7 +33,7 @@ The developer reported that the repository at `D:\BeautyLens` has been scaffolde
 
 ```text
 BeautyLens/
-├── frontend/          # React/Vite (planned)
+├── frontend/          # React/Vite prototype
 ├── backend/           # FastAPI (planned)
 ├── data_pipeline/     # Review ingestion and processing (planned)
 ├── notebooks/         # ML experimentation (planned)
@@ -44,38 +44,22 @@ BeautyLens/
 └── .env.example
 ```
 
-The scaffold includes .gitkeep in otherwise empty development directories. The ZIP intentionally contains only the seven documentation files, not existing configuration, source code or Git metadata.
+The repository retains its original BeautyLens directory name.
 
 ## Getting started (Windows / PowerShell)
 
-1. Extract the ZIP contents into the existing `D:\BeautyLens` repository, replacing the seven draft documents after reviewing them. Do not replace the whole repository.
-2. Open the repository in VS Code and check prerequisites:
+Run the frontend locally with Node.js 22.12+ and npm.
 
 ```powershell
-Set-Location D:\BeautyLens
-node --version
-npm --version
-git --version
-python --version
-git status
+Set-Location D:\BeautyLens\frontend
+npm ci
+npm run dev
 ```
 
-3. Check free disk space before dependency installation; Codex previously reported no free space on C:. Free space safely or adjust tool caches with care.
-4. Review documentation and commit the foundation. Confirm no secrets are staged:
-
-```powershell
-git add README.md AGENTS.md docs/
-git diff --cached
-git status
-git commit -m "Document BeautyLens product and architecture baseline"
-```
-
-If the original scaffolding remains uncommitted, inspect and stage its safe files separately or in the same commit. Push to your own GitHub repository when configured.
-
-5. Open Codex at the repository root. Ask it to read AGENTS.md and docs/ROADMAP.md and plan **Phase 1.1 only**. There is no install or run command yet, because application scaffolding is deliberately deferred.
+Use `npm run build` for production and `npm run preview` to inspect the build.
 
 ## Project decisions
 
-React/Vite, FastAPI and PostgreSQL are the planned foundation. The backend will be a modular monolith; pgvector, NLP, LLM/RAG and LangGraph will be added when needed. Hosting should target free tiers where feasible, not require EC2. Specific provider quotas, dataset access, model selection, authentication details and scoring weights are subject to validation.
+The frontend uses React and Vite. FastAPI and PostgreSQL are planned. The backend will be a modular monolith. Hosting options and data permissions still require validation.
 
-BeautyLens is an informational discovery tool, not medical advice or a guarantee that a product is safe or effective. Real evidence and source permissions are prerequisites for production recommendations.
+Luméra is an informational discovery tool, not medical advice or a guarantee that a product is safe or effective. Real evidence and source permissions are prerequisites for production recommendations.

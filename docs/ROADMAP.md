@@ -1,6 +1,6 @@
-# BeautyLens — Incremental Roadmap
+# Luméra — Incremental Roadmap
 
-**Status:** Conceptual planning complete; repository scaffolding reported complete, documentation package prepared. Review and commit locally to finish Phase 0. All subsequent work is planned, not implemented.
+**Status:** The local frontend through Phase 1.4 is awaiting final homepage approval. The category carousel and footer complete the homepage. Find My Match, Community and review submission have dedicated placeholder routes. Backend, database and AI work remain planned.
 
 ## 1. Development approach
 Build one verified vertical slice at a time. Understand → design → plan → give Codex a limited task → inspect generated code → test → knowledge check → Git commit (with approval). Never advance automatically. End each phase with a runnable/testable deliverable, actual test results, limitations and learning recap. Keep docs current and treat new design decisions as versioned changes.
@@ -31,7 +31,7 @@ Target roughly 10–12 flexible weeks as an aspirational plan, not a deadline; d
 | 1.1 | Initialise React + Vite only in existing frontend/; verify Node/npm, dev server/build | Explain package.json, src, entrypoint, development vs production; build passes |
 | 1.2 | Design system tokens, typography, basic reusable buttons/cards and responsive layout | Verify contrast, font fallback, component consistency |
 | 1.3 | React Router, nav/footer, route placeholders, mobile menu | Routes/navigation and keyboard focus work; no backend |
-| 1.4 | Original creative editorial hero/homepage with useful animation | Both discovery paths prominent; reduced-motion/mobile checks |
+| 1.4 | Luméra homepage through the photographic category carousel and footer | Responsive layout, keyboard navigation, reduced motion and visual approval |
 | 1.5 | Five category tiles and reusable category routing | Correct navigation and responsive images |
 | 1.6 | Mock catalogue, product cards, search/filter/sort and loading/empty/error | Tests for filters/sorting and fixtures marked fictional |
 | 1.7 | Full-page questionnaire with persistent in-session state, validation, back/skip | Guest path works; skin/sensitivity separated, strict exclusions identified |

@@ -1,4 +1,4 @@
-# BeautyLens — System Architecture
+# Luméra — System Architecture
 
 **Status:** Proposed implementation baseline after Phase 0, 28 December 2026. No application or infrastructure has been built/verified by this document.
 

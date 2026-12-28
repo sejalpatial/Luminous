@@ -1,6 +1,6 @@
-# BeautyLens — UI/UX Blueprint
+# Luméra — UI/UX Blueprint
 
-**Status:** Approved direction and proposed page blueprint from Phase 0 Session 2. No actual frontend has been implemented or visually tested. Mockups, product names, counts and scores are examples only.
+**Status:** Approved direction and proposed page blueprint from Phase 0 Session 2. The frontend prototype is in progress. Mockups, product names, counts and scores are examples only.
 
 ## 1. Experience principles
 A luxury editorial skincare magazine meets an evidence-driven discovery platform. Prioritise visual clarity and user intent, not an overwhelming text dashboard. Product discovery and Find My Match receive equal homepage prominence; no forced signup. Full-page multi-step quiz, visual insight summaries with expandable evidence, floating comparison tray (max three), dedicated independent community page and reviews on product pages. Highly creative animations are an approved preference; keep the content readable and performant.
@@ -40,7 +40,7 @@ Motion direction: editorial typographic reveal, staggered category entrances, su
 | Profile/privacy | /profile | Authenticated |
 | Assistant | /assistant | Advanced, Phase 9 |
 
-Global nav: wordmark/home, Explore, Find My Match, Community, search, wishlist and profile; accessible mobile menu. Footer: About, methodology, privacy, contact. Hide unavailable advanced functionality or clearly label prototype states. Dynamic routes reuse one listing and product page, rather than duplicating per category or ID.
+The navbar links to Home, Explore, Find My Match, Community, Search, Wishlist and Profile. The footer links home through the wordmark and includes Explore, Find My Match, Compare, Community, Wishlist and Profile. The development showcase remains at `/design-system` without a public footer link.
 
 ## 4. Main flows
 - Known purchase: Home → category/search → listing/filter → product dashboard → evidence → seller.
@@ -51,10 +51,12 @@ Global nav: wordmark/home, Explore, Find My Match, Community, search, wishlist a
 ## 5. Page requirements and reusable components
 
 ### Homepage
-Desktop: navigation, editorial split hero with imagery, two equal-weight discovery actions, five large photographic category tiles, budget/premium collections, optional genuine trending/personalised collections, short explanation of methodology, community highlights and footer. Mobile: stack hero and actions, responsive category grid, touch-friendly controls. Maintain primary action visibility.
-Components: Navbar, HeroSection, CategorySection, CategoryCard, BudgetCollections, ProductCard, TrendingProducts, HowItWorks, CommunityHighlights, Footer.
+The final Phase 1.4 homepage sequence is the centred navbar, floating skincare hero, editorial problem statement, six illustrative opinions, “Less noise. More clarity.”, photographic category carousel and footer. The six opinions enter together once. The carousel is the last content section.
+Find My Match, Community and review submission are dedicated route previews. They have no separate homepage promotions. The hero and clarity scene keep their existing discovery links.
 
 ### Explore / category / search
+Phase 1.4 Milestone 5 implementation: the homepage gallery follows the clarity scene. Native horizontal scrolling, snap alignment, arrow buttons and keyboard-accessible links lead to the five public category previews. The original generated WebP photographs illustrate categories only. Catalogue data and listings remain planned.
+
 Breadcrumbs, category heading, search and results count, responsive product grid, sorting, filter sidebar on desktop and drawer on mobile. General: brand, category, price, size, review count/evidence. Personalised: skin type, concerns, texture/fragrance, ingredient exclusions. Reset filters, show empty state and pagination. Preserve non-sensitive search parameters where useful. Product card contains photo, brand/name, size/price, known evidence count, details link, save and compare. Show personalised scores only when valid criteria and evidence exist.
 Components: ProductGrid, ProductCard, FilterPanel, SortControl, SearchBar, Pagination, CompareTray.
 

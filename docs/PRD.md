@@ -1,10 +1,10 @@
-# BeautyLens — Product Requirements Document (v2.0)
+# Luméra — Product Requirements Document (v2.0)
 
 **Status:** Phase 0 planning baseline, 28 December 2026. All features below are planned; only repository scaffolding has been reported complete.
 
 ## 1. Vision and audience
 
-BeautyLens helps Indian skincare consumers discover products by bringing product information, independent experiences and personalised, evidence-backed recommendations into one place. Users should make informed decisions without watching lengthy promotional videos, reading hundreds of scattered reviews or manually comparing products.
+Luméra helps Indian skincare consumers discover products by bringing product information, independent experiences and personalised, evidence-backed recommendations into one place. Users should make informed decisions without watching lengthy promotional videos, reading hundreds of scattered reviews or manually comparing products.
 
 Primary audiences: budget-conscious students and young adults (18–30 proposed emphasis, not an access restriction), skincare beginners, and more experienced consumers seeking detailed comparisons. The platform is inclusive; gender is optional and not a primary ranking signal.
 
@@ -26,7 +26,7 @@ P0 = core MVP (target through Phase 7); P1 = important enhancement/launch or sub
 
 | Module | P0 — core | P1 — next | P2 — advanced |
 |---|---|---|---|
-| Discovery | Visual homepage, five categories, product/brand search, category/price filters, price/relevance sorting, budget collections | Trending, personalised homepage collections, recently viewed | Expanded beauty categories |
+| Discovery | Editorial homepage, five categories, product/brand search, category/price filters, price/relevance sorting, budget collections | Trending, personalised catalogue collections, recently viewed | Expanded beauty categories |
 | Profile | Guest questionnaire, skin type, sensitivity separately, concerns, budget, ingredient exclusions, texture/fragrance preferences; editable saved profile | Climate preferences | Multiple profiles |
 | Catalogue | Product/brand/category, image, description, variants, sourced prices, size, ingredient info when available, seller links | Formulation coverage and additional sources | Price history/alerts |
 | Review intelligence | Permitted collection, attribution, deduplication, sentiment, category-aware aspects, compliments/complaints, source-linked AI summaries, similar-profile reviews | Topic clustering, multilingual English/Hindi/Hinglish evaluation and expansion, suspicious-content flagging | More source types and deeper analysis |
@@ -38,7 +38,9 @@ P0 = core MVP (target through Phase 7); P1 = important enhancement/launch or sub
 ## 4. Functional requirements
 
 ### Discovery and catalogue
-Homepage shows brand/search, Find My Match, five visual category tiles, budget and premium collections, methodology; trending and personalised sections only when real supporting data is available (or explicitly marked mock in prototype). Browse/search by product or brand; filter price, category, brand and evidence availability; allow clear/reset, pagination or load-more. Show price, quantity/unit, seller and last checked date where known. Missing ingredients/price must be labelled unknown. No misleading popularity claims.
+The approved homepage ends with five photographic category links and the footer. Find My Match and Community are separate destinations, with a dedicated review submission route. The homepage includes no additional promotions or collections.
+
+Planned catalogue behaviour includes product and brand search, price and evidence filters, sorting, reset controls, pagination and clear missing-data labels. Display quantity, seller and last-checked dates when known. Avoid misleading popularity claims.
 
 ### Personalisation and recommendations
 Full-page stepwise questionnaire captures skin type (oily/dry/combination/normal/unsure), optional sensitivity, concerns, category, budget, ordinary preferences, strict ingredient exclusions, optional climate and gender. Gender optional; sensitivity independent of skin type. Separate persistent profile and session-specific category/budget. Guest state can be temporary; saving requires explicit account action. Users edit criteria without repeating quiz.

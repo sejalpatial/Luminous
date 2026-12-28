@@ -1,4 +1,4 @@
-# BeautyLens — Database Design
+# Luméra — Database Design
 
 **Status:** Proposed schema, Phase 0. No database, migrations or tables currently verified implemented. Refine constraints and migrations with the corresponding feature. PostgreSQL chosen for relationships; JSONB for flexible attributes and pgvector for later embeddings.
 

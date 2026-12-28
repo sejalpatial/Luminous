@@ -1,0 +1,185 @@
+/* Reserve the masthead's original space as it compacts above the campaign. */
+header[data-compact="true"]:has(+ main > .campaign) {
+  margin-bottom: calc(clamp(5rem, 9vw, 8rem) - 4rem);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  header[data-compact]:has(+ main > .campaign) {
+    transition: margin-bottom 240ms ease;
+  }
+}
+
+.campaign {
+  position: relative;
+  isolation: isolate;
+  overflow: clip;
+  display: grid;
+  place-items: center;
+  min-height: max(640px, calc(100svh - clamp(5rem, 9vw, 8rem)));
+  padding-block: 8rem;
+  background: linear-gradient(var(--color-ivory) 65%, #f1ead9);
+}
+
+.bubble-backdrop {
+  position: absolute;
+  inset: 0;
+  mask-image: linear-gradient(transparent, black 15%, black 91%, transparent);
+}
+
+.serum-field {
+  position: absolute;
+  inset: -7% 0 0;
+}
+
+.serum-field::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: url('../assets/hero/bubbles.jpg') center / cover;
+}
+
+.bubbles {
+  position: absolute;
+  inset: 0;
+}
+
+/* Reuse the large clear bubble near the right edge of the photograph. */
+.bubbles::before, .bubbles::after {
+  content: "";
+  position: absolute;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: url('../assets/hero/bubbles.jpg') 95.95% 40.45% / 984% auto;
+}
+
+.bubbles-middle::before { width: 2.2%; left: 22%; top: 49%; }
+.bubbles-middle::after { width: 3.3%; right: 23%; top: 66%; filter: blur(2px); }
+.bubbles-near::before { width: 4.2%; left: 29%; top: 87%; }
+.bubbles-near::after { width: 1.6%; right: 29%; top: 26%; }
+
+@container (aspect-ratio < 1) {
+  .serum-field::before {
+    inset: 50% auto auto 50%;
+    width: 107cqh;
+    height: 100cqw;
+    translate: -50% -50%;
+    rotate: 90deg;
+  }
+}
+
+@media (max-width: 699px) {
+  .bubbles-middle::before { left: 5%; top: 29%; width: 4%; }
+  .bubbles-middle::after { right: 4%; top: 36%; width: 5%; }
+  .bubbles-near::before { left: 46%; top: 90%; width: 7%; }
+  .bubbles-near::after { right: 35%; top: 20%; width: 3%; }
+}
+
+.campaign-stage {
+  mask-image: linear-gradient(black 96%, transparent);
+  position: absolute;
+  inset: 0;
+  container-type: size;
+  pointer-events: none;
+  z-index: -1;
+}
+
+.packshot {
+  position: absolute;
+  left: var(--left);
+  top: var(--top);
+  translate: -50% -50%;
+  height: calc(var(--size) * min(1cqh, .61cqw));
+  width: max-content;
+  --shadow: drop-shadow(4px 9px 7px rgb(68 48 21 / 10%)) drop-shadow(10px 22px 16px rgb(51 49 32 / 10%));
+}
+
+.packshot[data-depth="near"] {
+  z-index: 2;
+  --shadow: drop-shadow(5px 12px 9px rgb(61 40 17 / 12%)) drop-shadow(17px 31px 21px rgb(48 50 27 / 13%));
+}
+
+.packshot[data-depth="far"] {
+  --shadow: drop-shadow(6px 12px 11px rgb(61 48 24 / 12%));
+}
+
+.packshot div, .packshot img {
+  height: 100%;
+  width: auto;
+  max-width: none;
+}
+
+.packshot img {
+  rotate: var(--angle);
+  filter: var(--shadow);
+}
+
+.campaign-copy {
+  text-align: center;
+  color: var(--color-forest);
+}
+
+.campaign h1 {
+  font-size: min(7.3vw, 12svh, 9rem);
+  letter-spacing: -.055em;
+  line-height: .97;
+}
+
+.campaign h1 span { display: block; }
+.campaign h1 em { font-weight: 500; }
+
+.campaign p {
+  max-width: min(48vw, 31rem);
+  margin: 1.7rem auto 2rem;
+  text-wrap: balance;
+  color: var(--color-charcoal);
+  font-size: clamp(1rem, 1.17vw, 1.2rem);
+}
+
+.campaign-actions {
+  display: flex;
+  justify-content: center;
+  gap: .85rem;
+}
+
+.campaign-actions a {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: .7rem;
+  border: 1px solid var(--color-forest);
+  border-radius: var(--radius-control);
+  min-height: 3.35rem;
+  width: clamp(10rem, 14vw, 13rem);
+  font-size: .9rem;
+  font-weight: 500;
+}
+
+.campaign-actions a:first-child {
+  color: var(--color-ivory);
+  background: var(--color-forest);
+}
+
+.campaign-actions a:hover {
+  color: var(--color-ivory);
+  background: var(--color-charcoal);
+}
+
+@media (min-width: 700px) and (max-width: 1150px) {
+  .packshot[data-item="cream"] { left: 82%; top: 87%; }
+  .packshot[data-item="jar"] { left: 15%; }
+  .packshot[data-item="toner"] { left: 22%; }
+  .packshot[data-item="tube"] { left: 84%; }
+}
+
+@media (max-width: 699px) {
+  .campaign { min-height: max(650px, 100svh - 5rem); padding-block: 10rem; }
+  .campaign h1 { font-size: min(13vw, 4.75rem); }
+  .campaign p { max-width: min(84vw, 25rem); margin-block: 1.25rem 1.6rem; }
+  .campaign-actions { gap: .5rem; }
+  .campaign-actions a { width: min(44vw, 11rem); font-size: .82rem; gap: .3rem; }
+  .packshot { height: min(17cqh, 33cqw); }
+  .packshot[data-item="serum"] { inset: 13% auto auto 19%; height: min(20cqh, 39cqw); }
+  .packshot[data-item="tube"] { inset: 10% auto auto 76%; height: min(14cqh, 28cqw); }
+  .packshot[data-item="jar"] { inset: 88% auto auto 26%; height: min(13cqh, 26cqw); }
+  .packshot[data-item="cream"] { inset: 85% auto auto 81%; height: min(10cqh, 21cqw); }
+}
